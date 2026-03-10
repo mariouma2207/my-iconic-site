@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MARIEM // THE SUPREME</title>
+    <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@700&family=Space+Grotesk:wght@300;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --neon-pink: #ff007f;
+            --ultra-black: #080808;
+            --text-gray: #888;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            cursor: none;
+            scrollbar-width: none;
+        }
+
+        body {
+            background-color: var(--ultra-black);
+            font-family: 'Space Grotesk', sans-serif;
+            color: white;
+            overflow-x: hidden;
+            background-image: url('https://www.transparenttextures.com/patterns/carbon-fibre.png'); /* Subtle texture */
+        }
+
+        /* --- THE NOISE OVERLAY --- */
+        .noise {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 9999;
+            opacity: 0.05;
+            pointer-events: none;
+            background: url('https://media.giphy.com/media/oEI9uWUicGLeE/giphy.gif');
+        }
+
+        /* --- CUSTOM CURSOR (GLOWING RADAR) --- */
+        #cursor {
+            position: fixed;
+            width: 40px;
+            height: 40px;
+            border: 1px solid var(--neon-pink);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 10000;
+            transition: transform 0.15s ease-out, width 0.3s, height 0.3s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #cursor::after {
+            content: '';
+            width: 4px;
+            height: 4px;
+            background: white;
+            border-radius: 50%;
+        }
+
+        /* --- STICKY VERTICAL NAV --- */
+        aside {
+            position: fixed;
+            left: 40px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            z-index: 100;
+        }
+
+        aside span {
+            width: 2px;
+            height: 40px;
+            background: var(--text-gray);
+            transition: 0.5s;
+        }
+
+        aside .active { background: var(--neon-pink); height: 80px; }
+
+        /* --- THE HERO SECTION (3D SHATTER) --- */
+        section {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            perspective: 1000px;
+        }
+
+        .main-frame {
+            position: relative;
+            width: 80%;
+            max-width: 1100px;
+            height: 600px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(30px);
+            display: flex;
+            overflow: hidden;
+            transition: 0.8s cubic-bezier(0.2, 1, 0.2, 1);
+        }
+
+        .main-frame:hover {
+            transform: rotateY(-5deg) rotateX(2deg);
+            border-color: var(--neon-pink);
+        }
+
+        .left-side {
+            flex: 1;
+            padding: 80px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .right-side {
+            flex: 1;
+            background: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTLzR_efmK8dVJBWLprtJcVPblmtoR3_VYxSQ&s') center/cover;
+            filter: grayscale(100%) contrast(1.2);
+            transition: 0.5s;
+            clip-path: polygon(20% 0%, 100% 0%, 100% 100%, 0% 100%);
+        }
+
+        .main-frame:hover .right-side {
+            filter: grayscale(0%) hue-rotate(-20deg);
+        }
+
+        /* --- TYPOGRAPHY --- */
+        h1 {
+            font-family: 'Syncopate', sans-serif;
+            font-size: 5.5rem;
+            line-height: 0.8;
+            margin-bottom: 20px;
+            letter-spacing: -5px;
+            color: white;
+            mix-blend-mode: difference;
+        }
+
+        .subtitle {
+            text-transform: uppercase;
+            letter-spacing: 10px;
+            font-size: 0.7rem;
+            color: var(--neon-pink);
+            margin-bottom: 40px;
+        }
+
+        /* --- THE BUTTON (THE WARNING) --- */
+        .btn {
+            width: fit-content;
+            padding: 15px 40px;
+            border: 1px solid white;
+            background: transparent;
+            color: white;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            font-weight: 700;
+            position: relative;
+            transition: 0.4s;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: 'ENTER VOID';
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--neon-pink);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: 0.4s;
+        }
+
+        .btn:hover::before { top: 0; }
+
+        /* --- GRID BENTO 2.0 --- */
+        .bento {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-template-rows: repeat(2, 300px);
+            gap: 10px;
+            width: 90%;
+            margin-bottom: 100px;
+        }
+
+        .bento-item {
+            background: #111;
+            border: 1px solid #222;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Syncopate', sans-serif;
+            font-size: 0.8rem;
+            transition: 0.5s;
+        }
+
+        .bento-item:hover {
+            background: white;
+            color: black;
+            transform: scale(0.98);
+        }
+
+        .big { grid-column: span 2; }
+
+    </style>
+</head>
+<body>
+
+    <div class="noise"></div>
+    <div id="cursor"></div>
+
+    <aside>
+        <span class="active"></span>
+        <span></span>
+        <span></span>
+    </aside>
+
+    <section>
+        <div class="main-frame">
+            <div class="left-side">
+                <p class="subtitle">EST. 2026 // SYSTEM ERROR</p>
+                <h1>MAR<br>IEM.</h1>
+                <p style="margin-bottom: 30px; color: #555;">The only thing higher than my standards is my stack.</p>
+                <button class="btn">DON'T CLICK</button>
+            </div>
+            <div class="right-side"></div>
+        </div>
+    </section>
+
+    <div class="bento">
+        <div class="bento-item big">REGINA ENERGY</div>
+        <div class="bento-item">01</div>
+        <div class="bento-item">CSS GOD</div>
+        <div class="bento-item">FETCH</div>
+        <div class="bento-item big">BURN_BOOK.EXE</div>
+        <div class="bento-item">PRO</div>
+    </div>
+
+    <script>
+        const cursor = document.getElementById('cursor');
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX - 20 + 'px';
+            cursor.style.top = e.clientY - 20 + 'px';
+        });
+
+        document.querySelectorAll('button, .bento-item').forEach(el => {
+            el.addEventListener('mouseenter', () => {
+                cursor.style.transform = 'scale(1.5)';
+                cursor.style.background = 'rgba(255, 0, 127, 0.2)';
+            });
+            el.addEventListener('mouseleave', () => {
+                cursor.style.transform = 'scale(1)';
+                cursor.style.background = 'transparent';
+            });
+        });
+    </script>
+</body>
+</html>
